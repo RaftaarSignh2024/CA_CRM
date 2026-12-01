@@ -6,7 +6,11 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { PrismaService } from './core/prisma/prisma.service';
 import { AppModule } from './app.module';
 
-async function bootstrap() {
+type RequestHandler = (req: unknown, res: unknown) => unknown;
+
+let cachedHandlerPromise: Promise<RequestHandler> | null = null;
+
+async function createApp() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   app.setGlobalPrefix('api/v1');
@@ -14,7 +18,9 @@ async function bootstrap() {
   app.use(cookieParser());
 
   app.enableCors({
-    origin: process.env.WEB_ORIGIN ?? 'http://localhost:4200',
+    origin:
+      process.env.WEB_ORIGIN ??
+      (process.env.VERCEL ? true : 'http://localhost:4200'),
     credentials: true,
   });
 
@@ -27,9 +33,32 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  const prisma = app.get(PrismaService);
-  await prisma.enableShutdownHooks(app);
-
-  await app.listen(process.env.PORT ?? 3000);
+  return app;
 }
-bootstrap();
+
+async function getServerlessHandler(): Promise<RequestHandler> {
+  if (!cachedHandlerPromise) {
+    cachedHandlerPromise = (async () => {
+      const app = await createApp();
+      await app.init();
+      return app.getHttpAdapter().getInstance() as RequestHandler;
+    })().catch((err) => {
+      cachedHandlerPromise = null;
+      throw err;
+    });
+  }
+  return cachedHandlerPromise;
+}
+
+export default async function handler(req: unknown, res: unknown) {
+  const expressHandler = await getServerlessHandler();
+  return expressHandler(req, res);
+}
+
+if (!process.env.VERCEL) {
+  createApp().then(async (app) => {
+    const prisma = app.get(PrismaService);
+    await prisma.enableShutdownHooks(app);
+    await app.listen(process.env.PORT ?? 3000);
+  });
+}
