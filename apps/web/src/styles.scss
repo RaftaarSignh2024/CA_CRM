@@ -1,0 +1,657 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-card: rgba(255, 255, 255, 0.9);
+  --surface-border: rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  --surface-card: rgba(17, 24, 39, 0.7);
+  --surface-border: rgba(148, 163, 184, 0.16);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(88, 120, 173, 0.12), transparent 60%),
+    radial-gradient(900px 420px at 100% 20%, rgba(15, 23, 42, 0.06), transparent 55%),
+    #f7f9fc;
+  color: #0f172a;
+}
+
+.dark body {
+  background: radial-gradient(1100px 560px at 10% 0%, rgba(88, 120, 173, 0.22), transparent 60%),
+    radial-gradient(900px 420px at 100% 18%, rgba(2, 6, 23, 0.7), transparent 55%),
+    #070b14;
+  color: #e5e7eb;
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-xl border bg-white/80 shadow-card backdrop-blur-sm;
+    border-color: var(--surface-border);
+  }
+
+  .dark .app-card {
+    @apply bg-slate-900/60 shadow-cardDark;
+    border-color: var(--surface-border);
+  }
+
+  .app-title {
+    @apply text-sm font-semibold tracking-tight text-slate-900;
+  }
+
+  .dark .app-title {
+    @apply text-slate-100;
+  }
+
+  .app-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .app-topbar {
+    @apply backdrop-blur-md;
+  }
+
+  .app-topbar-divider {
+    @apply w-px h-7 bg-slate-200/80 dark:bg-slate-700/70;
+  }
+
+  .app-icon-btn {
+    @apply h-9 w-9 grid place-items-center rounded-lg border bg-white/60 text-slate-700 hover:bg-white/90;
+    border-color: var(--surface-border);
+  }
+
+  .dark .app-icon-btn {
+    @apply bg-slate-900/40 text-slate-200 hover:bg-slate-900/70;
+    border-color: var(--surface-border);
+  }
+
+  .app-user-pill {
+    @apply h-9 inline-flex items-center gap-2 rounded-lg border bg-white/60 px-2 text-slate-700 hover:bg-white/90;
+    border-color: var(--surface-border);
+  }
+
+  .dark .app-user-pill {
+    @apply bg-slate-900/40 text-slate-200 hover:bg-slate-900/70;
+    border-color: var(--surface-border);
+  }
+
+  .app-avatar {
+    @apply h-7 w-7 rounded-md grid place-items-center text-xs font-semibold bg-ink-600 text-white;
+  }
+
+  .dark .app-avatar {
+    @apply bg-ink-300 text-slate-900;
+  }
+
+  .app-topbar-dd.p-dropdown {
+    @apply rounded-lg bg-white/60;
+    border-color: var(--surface-border);
+  }
+
+  .dark .app-topbar-dd.p-dropdown {
+    @apply bg-slate-900/40;
+    border-color: var(--surface-border);
+  }
+
+  .app-topbar-dd.p-dropdown .p-dropdown-label {
+    @apply text-sm text-slate-700;
+  }
+
+  .dark .app-topbar-dd.p-dropdown .p-dropdown-label {
+    @apply text-slate-200;
+  }
+
+  .app-topbar .p-button.p-button-sm,
+  .app-topbar .p-button-sm {
+    height: 2.25rem;
+  }
+
+  .app-topbar .p-splitbutton .p-button {
+    height: 2.25rem;
+  }
+
+  .app-topbar .p-button,
+  .app-topbar .p-splitbutton .p-button {
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .app-topbar .p-button:focus-visible,
+  .app-topbar .p-splitbutton .p-button:focus-visible {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  }
+
+  .app-topbar .p-button.p-button-secondary,
+  .app-topbar .p-splitbutton .p-button.p-button-secondary {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--surface-border);
+    color: rgb(51 65 85);
+  }
+
+  .dark .app-topbar .p-button.p-button-secondary,
+  .dark .app-topbar .p-splitbutton .p-button.p-button-secondary {
+    background: rgba(15, 23, 42, 0.4);
+    border-color: var(--surface-border);
+    color: rgb(226 232 240);
+  }
+
+  .app-topbar .p-button.p-button-secondary:hover,
+  .app-topbar .p-splitbutton .p-button.p-button-secondary:hover {
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .dark .app-topbar .p-button.p-button-secondary:hover,
+  .dark .app-topbar .p-splitbutton .p-button.p-button-secondary:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .app-topbar .p-button.p-button-danger,
+  .app-topbar .p-splitbutton .p-button.p-button-danger,
+  .app-topbar .p-button.p-button-success,
+  .app-topbar .p-splitbutton .p-button.p-button-success {
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+  }
+
+  .app-topbar .p-button.p-button-danger:hover,
+  .app-topbar .p-splitbutton .p-button.p-button-danger:hover,
+  .app-topbar .p-button.p-button-success:hover,
+  .app-topbar .p-splitbutton .p-button.p-button-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  .app-topbar-dd.p-dropdown {
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .app-topbar-dd.p-dropdown .p-dropdown-label {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 2.25rem;
+  }
+
+  .app-topbar-dd.p-dropdown .p-dropdown-trigger {
+    height: 2.25rem;
+  }
+
+  .app-user-menu.p-menu {
+    width: 260px;
+  }
+
+  .app-user-menu .p-menuitem-link {
+    padding: 0.75rem 1rem;
+  }
+
+  .app-topbar .p-splitbutton .p-button {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .app-topbar .p-splitbutton {
+    transform: none;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .dark .app-topbar .p-splitbutton {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .app-topbar .p-splitbutton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16) !important;
+  }
+
+  .dark .app-topbar .p-splitbutton:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .app-table-toolbar {
+    @apply flex items-center justify-between gap-3 px-1 py-2;
+  }
+
+  .app-table-tools {
+    @apply flex items-center gap-2;
+  }
+
+  .app-search {
+    @apply relative;
+  }
+
+  .app-search .pi {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-slate-400;
+  }
+
+  .app-search input {
+    @apply pl-10;
+  }
+
+  .app-action-icon {
+    @apply h-8 w-8 inline-flex items-center justify-center rounded-lg bg-transparent text-slate-600;
+    border: 0;
+  }
+
+  .dark .app-action-icon {
+    @apply text-slate-200;
+  }
+
+  .app-action-icon.p-button {
+    padding: 0;
+  }
+
+  .app-row-actions {
+    @apply inline-flex items-center justify-end gap-2;
+  }
+
+  .app-row-actions .app-action-icon {
+    @apply hover:bg-slate-100;
+  }
+
+  .dark .app-row-actions .app-action-icon {
+    @apply hover:bg-slate-800/60;
+  }
+
+  .app-action-icon--edit {
+    @apply text-ink-700;
+  }
+
+  .dark .app-action-icon--edit {
+    @apply text-ink-200;
+  }
+
+  .app-action-icon--delete {
+    @apply text-rose-700 hover:bg-rose-50;
+  }
+
+  .dark .app-action-icon--delete {
+    @apply text-rose-300 hover:bg-rose-900/30;
+  }
+
+  .app-section-title {
+    @apply text-sm font-semibold tracking-tight text-slate-900;
+  }
+
+  .dark .app-section-title {
+    @apply text-slate-100;
+  }
+
+  .p-inputtext,
+  .p-inputtextarea {
+    @apply rounded-lg;
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--surface-border);
+  }
+
+  .dark .p-inputtext,
+  .dark .p-inputtextarea {
+    background: rgba(15, 23, 42, 0.35);
+    border-color: var(--surface-border);
+    color: rgb(226 232 240);
+  }
+
+  .p-inputtext:enabled:focus,
+  .p-inputtextarea:enabled:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    border-color: rgba(59, 130, 246, 0.55);
+  }
+
+  .p-dropdown,
+  .p-multiselect {
+    @apply rounded-lg;
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--surface-border);
+  }
+
+  .dark .p-dropdown,
+  .dark .p-multiselect {
+    background: rgba(15, 23, 42, 0.35);
+    border-color: var(--surface-border);
+  }
+
+  .p-dropdown .p-dropdown-label,
+  .p-multiselect .p-multiselect-label {
+    @apply text-sm text-slate-700;
+    line-height: 2.5rem; /* Center text vertically */
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .dark .p-dropdown .p-dropdown-label,
+  .dark .p-multiselect .p-multiselect-label {
+    @apply text-slate-200;
+  }
+
+  /* Global standard height for form controls */
+  .p-inputtext,
+  .p-dropdown,
+  .p-multiselect,
+  .p-calendar .p-inputtext {
+    height: 2.5rem !important; /* Standardized height */
+    @apply text-sm;
+  }
+
+  /* Ensure dropdown trigger matches height */
+  .p-dropdown .p-dropdown-trigger,
+  .p-multiselect .p-multiselect-trigger {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .p-button.p-button-sm {
+    height: 2.25rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+  }
+
+  .p-dialog .p-dialog-header {
+    padding: 0.9rem 1rem;
+    border-color: var(--surface-border);
+  }
+
+  .p-dialog .p-dialog-content {
+    padding: 1rem;
+  }
+
+  .p-dialog .p-dialog-footer {
+    padding: 0.75rem 1rem;
+    border-color: var(--surface-border);
+  }
+
+  .app-fab {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .app-fab-main {
+    @apply h-12 w-12 rounded-full bg-emerald-600 text-white shadow-lg grid place-items-center;
+  }
+
+  .app-fab-main:hover {
+    @apply bg-emerald-700;
+  }
+
+  .app-fab-mini {
+    @apply h-10 w-10 rounded-full bg-white text-slate-700 shadow-lg border border-slate-200/70 grid place-items-center;
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  .dark .app-fab-mini {
+    @apply bg-slate-900 text-slate-200 border-slate-700/60;
+  }
+
+  .app-fab-mini:hover {
+    @apply bg-slate-50;
+  }
+
+  .dark .app-fab-mini:hover {
+    @apply bg-slate-800;
+  }
+
+  .lead-filters .p-dropdown,
+  .lead-filters .p-dropdown .p-dropdown-label,
+  .lead-filters .p-dropdown .p-dropdown-trigger,
+  .lead-filters .p-inputtext,
+  .lead-filters input[type='date'],
+  .lead-filters .p-button {
+    height: 2.5rem;
+  }
+
+  .lead-filters .p-dropdown {
+    display: flex;
+    align-items: center;
+  }
+
+  .lead-filters .p-dropdown .p-dropdown-label {
+    line-height: 2.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .app-insights-tabs .p-tabview-nav {
+    border-bottom: 1px solid rgb(226 232 240 / 0.7);
+  }
+
+  .app-insights-tabs .p-tabview-nav li .p-tabview-nav-link {
+    border-radius: 0;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+  }
+
+  .app-insights-tabs .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+    background: rgb(15 23 42);
+    border-color: rgb(15 23 42);
+    color: white;
+  }
+
+  .app-panelmenu .p-panelmenu-header-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .app-panelmenu .p-panelmenu-header-link .p-panelmenu-header-icon,
+  .app-panelmenu .p-panelmenu-header-link .p-panelmenu-item-icon {
+    order: 1;
+  }
+
+  .app-panelmenu .p-panelmenu-header-link .p-menuitem-text,
+  .app-panelmenu .p-panelmenu-header-link .p-panelmenu-item-label {
+    order: 2;
+  }
+
+  .app-panelmenu .p-panelmenu-header-link .p-panelmenu-submenu-icon {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .app-panelmenu .p-panelmenu-header-link .p-panelmenu-icon,
+  .app-panelmenu .p-panelmenu-header-link .p-submenu-icon {
+    order: 3;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .app-panelmenu .p-panelmenu-content .p-panelmenu-item-link,
+  .app-panelmenu .p-panelmenu-content .p-menuitem-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .app-panelmenu .p-panelmenu-content .p-panelmenu-item-icon {
+    order: 1;
+  }
+
+  .app-panelmenu .p-panelmenu-content .p-panelmenu-item-label {
+    order: 2;
+  }
+
+  .app-panelmenu .p-panelmenu-content .p-panelmenu-submenu-icon {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .app-panelmenu .p-panelmenu-content .p-panelmenu-icon,
+  .app-panelmenu .p-panelmenu-content .p-submenu-icon {
+    order: 3;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .app-role-dialog .p-dialog-content {
+    overflow: hidden;
+  }
+
+  .app-role-dialog .app-role-perms {
+    scrollbar-width: none;
+  }
+
+  .app-role-dialog .app-role-perms::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .app-topbar .p-splitbutton {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .app-topbar .p-splitbutton .p-splitbutton-defaultbutton {
+    border-right: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .app-topbar .p-splitbutton .p-splitbutton-menubutton {
+    border-left: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    width: 2.25rem;
+    margin-left: -1px;
+  }
+
+  .app-topbar .p-splitbutton .p-splitbutton-menubutton .pi {
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+
+  .app-leads-tabs {
+    @apply inline-flex rounded-xl border bg-white/60 dark:bg-slate-900/40;
+    border-color: var(--surface-border);
+    overflow: hidden;
+  }
+
+  .app-leads-tab {
+    @apply px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200;
+    background: transparent;
+    border: 0;
+  }
+
+  .app-leads-tab:hover {
+    @apply bg-slate-100/80 dark:bg-slate-800/50;
+  }
+
+  .app-leads-tab.is-active {
+    @apply text-ink-700 dark:text-ink-200;
+    box-shadow: inset 0 -2px 0 rgba(16, 185, 129, 0.9);
+  }
+
+  .p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
+    @apply text-slate-700 dark:text-slate-200 font-semibold;
+    background: rgba(148, 163, 184, 0.12);
+    border-color: var(--surface-border);
+  }
+
+  .dark .p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
+    background: rgba(30, 41, 59, 0.55);
+  }
+
+  .p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
+    border-color: var(--surface-border);
+  }
+
+  .p-datatable.p-datatable-sm .p-datatable-thead > tr > th,
+  .p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    white-space: nowrap !important;
+  }
+
+  .p-datatable.p-datatable-sm .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(148, 163, 184, 0.05);
+  }
+
+  .dark .p-datatable.p-datatable-sm .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(30, 41, 59, 0.22);
+  }
+
+  .p-datatable.p-datatable-sm .p-datatable-tbody > tr:hover {
+    background: rgba(148, 163, 184, 0.12);
+  }
+
+  .dark .p-datatable.p-datatable-sm .p-datatable-tbody > tr:hover {
+    background: rgba(30, 41, 59, 0.55);
+  }
+
+  .p-datatable.p-datatable-sm .p-paginator {
+    @apply bg-transparent border-0;
+  }
+
+  .p-datatable.p-datatable-sm .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background: rgba(16, 185, 129, 0.15);
+    color: rgb(5 150 105);
+    border-radius: 999px;
+  }
+
+  .dark .p-datatable.p-datatable-sm .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+    background: rgba(16, 185, 129, 0.2);
+    color: rgb(110 231 183);
+  }
+
+  .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
+    @apply text-slate-700 dark:text-slate-200;
+    background: rgba(148, 163, 184, 0.16);
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .dark .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
+    background: rgba(30, 41, 59, 0.7);
+  }
+
+  .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-thead > tr > th,
+  .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    white-space: nowrap !important;
+  }
+
+  .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(148, 163, 184, 0.06);
+  }
+
+  .dark .app-workflow-table.p-datatable.p-datatable-sm .p-datatable-tbody > tr:nth-child(even) {
+    background: rgba(30, 41, 59, 0.25);
+  }
+
+  .app-scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  .app-scrollbar-hide::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
