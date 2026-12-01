@@ -1,18 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm --prefix apps/api install && npm --prefix apps/web install",
-  "buildCommand": "npm --prefix apps/api run prisma:generate && npm --prefix apps/api run build && npm --prefix apps/web run build",
-  "outputDirectory": "apps/web/dist/web/browser",
-  "functions": {
-    "api/**/*.js": {
-      "includeFiles": "apps/api/node_modules/.prisma/**"
+  "services": {
+    "api": {
+      "root": "apps/api",
+      "framework": "nestjs"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "angular"
     }
   },
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
     }
   ]
 }
