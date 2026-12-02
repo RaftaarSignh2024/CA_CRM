@@ -16,6 +16,10 @@ export class TenancyContextMiddleware implements NestMiddleware {
   ) {}
 
   async use(req: Request, _res: Response, next: (error?: unknown) => void) {
+    if (req.method === 'OPTIONS' || req.path === '/api/v1/health') {
+      return next();
+    }
+
     const headerTenantId = (req.header('x-tenant-id') ?? undefined) as
       | string
       | undefined;
@@ -46,7 +50,10 @@ export class TenancyContextMiddleware implements NestMiddleware {
         const id = tenant?.id ?? null;
         TenancyContextMiddleware.defaultTenantId = id;
         return id;
-      })();
+      })().catch((err) => {
+        TenancyContextMiddleware.defaultTenantIdPromise = null;
+        throw err;
+      });
     }
 
     return TenancyContextMiddleware.defaultTenantIdPromise;

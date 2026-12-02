@@ -5,14 +5,14 @@
   "buildCommand": "npm run prisma:generate && npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/**/*.js": {
+    "api/index.js": {
       "includeFiles": "{node_modules/.prisma/**,node_modules/argon2/prebuilds/**}"
     }
   },
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/api"
+      "source": "/(.*)",
+      "destination": "/api?__path=/$1"
     }
   ]
 }
