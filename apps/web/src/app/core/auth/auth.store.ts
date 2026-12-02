@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http'
-import { HttpErrorResponse } from '@angular/common/http'
+import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Injectable, computed, signal } from '@angular/core'
 import { Router } from '@angular/router'
+import { buildApiUrl } from '../http/api-url'
 
 type AuthUser = {
   userId: string
@@ -48,7 +48,10 @@ export class AuthStore {
 
   async login(input: { email: string; password: string }) {
     const res = await this.http
-      .post<{ accessToken: string; refreshToken: string; user: AuthUser }>('/api/v1/auth/login', input)
+      .post<{ accessToken: string; refreshToken: string; user: AuthUser }>(
+        buildApiUrl('/api/v1/auth/login'),
+        input,
+      )
       .toPromise()
       .catch((e) => {
         throw this.normalizeError(e)
@@ -67,9 +70,12 @@ export class AuthStore {
     if (!current) return
 
     const res = await this.http
-      .post<{ accessToken: string; refreshToken: string; user: AuthUser }>('/api/v1/auth/refresh', {
-        refreshToken: current.refreshToken,
-      })
+      .post<{ accessToken: string; refreshToken: string; user: AuthUser }>(
+        buildApiUrl('/api/v1/auth/refresh'),
+        {
+          refreshToken: current.refreshToken,
+        },
+      )
       .toPromise()
       .catch((e) => {
         throw this.normalizeError(e)
@@ -89,7 +95,7 @@ export class AuthStore {
 
     if (current) {
       await this.http
-        .post('/api/v1/auth/logout', { refreshToken: current.refreshToken })
+        .post(buildApiUrl('/api/v1/auth/logout'), { refreshToken: current.refreshToken })
         .toPromise()
         .catch(() => undefined)
     }
