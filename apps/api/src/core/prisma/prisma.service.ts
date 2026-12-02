@@ -4,7 +4,9 @@ import { PrismaClient } from '@prisma/client';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit {
   async onModuleInit() {
-    await this.$connect();
+    if (!process.env.VERCEL) {
+      await this.$connect();
+    }
   }
 
   async enableShutdownHooks(app: INestApplication) {

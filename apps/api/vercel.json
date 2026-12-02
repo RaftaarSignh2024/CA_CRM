@@ -1,16 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "builds": [
-    {
-      "src": "src/main.ts",
-      "use": "@vercel/node"
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run prisma:generate && npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "{node_modules/.prisma/**,node_modules/argon2/prebuilds/**}"
     }
-  ],
-  "routes": [
+  },
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "src/main.ts"
+      "source": "/",
+      "destination": "/api"
     }
   ]
 }
