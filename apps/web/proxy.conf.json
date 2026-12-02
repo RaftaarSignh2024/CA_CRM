@@ -1,11 +1,11 @@
 {
   "/api": {
-    "target": "http://localhost:3000",
+    "target": "https://ca-c2ojyta6n-sahdevs-projects-0d10a77d.vercel.app/",
     "secure": false,
     "changeOrigin": true
   },
   "/ws": {
-    "target": "http://localhost:3000",
+    "target": "https://ca-c2ojyta6n-sahdevs-projects-0d10a77d.vercel.app/",
     "secure": false,
     "ws": true,
     "changeOrigin": true
