@@ -14,13 +14,19 @@ async function createApp() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   app.setGlobalPrefix('api/v1');
-  app.use(helmet());
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(cookieParser());
 
+  const webOrigin = process.env.WEB_ORIGIN?.trim();
   app.enableCors({
-    origin:
-      process.env.WEB_ORIGIN ??
-      (process.env.VERCEL ? true : 'http://localhost:4200'),
+    origin: webOrigin
+      ? webOrigin
+          .split(',')
+          .map((s) => s.trim().replace(/\/+$/, ''))
+          .filter(Boolean)
+      : process.env.VERCEL
+        ? true
+        : 'http://localhost:4200',
     credentials: true,
   });
 
