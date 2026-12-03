@@ -13,5 +13,6 @@ module.exports = (req, res) => {
   } else if (!req.url || req.url === '/' || req.url === '/api') {
     req.url = '/api/v1/health';
   }
+  req.originalUrl = req.url;
   return handler(req, res);
 };
