@@ -16,7 +16,8 @@ export class TenancyContextMiddleware implements NestMiddleware {
   ) {}
 
   async use(req: Request, _res: Response, next: (error?: unknown) => void) {
-    if (req.method === 'OPTIONS' || req.path === '/api/v1/health') {
+    const reqPath = (req.originalUrl || req.url || req.path || '').split('?')[0];
+    if (req.method === 'OPTIONS' || reqPath === '/api/v1/health') {
       return next();
     }
 
