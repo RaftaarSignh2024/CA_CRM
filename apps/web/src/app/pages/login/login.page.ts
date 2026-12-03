@@ -307,7 +307,7 @@ export class LoginPageComponent {
 
   readonly form = this.fb.group({
     email: ['admin@demo.local', [Validators.required, Validators.email]],
-    password: ['Admin@12345', [Validators.required]],
+    password: ['Admin@123', [Validators.required]],
   })
 
   async submit() {

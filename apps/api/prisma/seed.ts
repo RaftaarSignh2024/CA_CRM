@@ -4,12 +4,16 @@ import * as argon2 from 'argon2'
 const prisma = new PrismaClient()
 
 async function main() {
+  console.log('Starting database seed...')
+
+  const firmSlug = process.env.FIRM_SLUG?.trim() || 'demo-ca-firm'
   const tenant = await prisma.tenant.upsert({
-    where: { slug: 'demo-ca-firm' },
-    update: {},
+    where: { slug: firmSlug },
+    update: { status: 'ACTIVE' },
     create: {
       name: 'Demo CA Firm',
-      slug: 'demo-ca-firm',
+      slug: firmSlug,
+      status: 'ACTIVE',
     },
   })
 
@@ -85,16 +89,24 @@ async function main() {
   }
 
   const adminEmail = 'admin@demo.local'
-  const passwordHash = await argon2.hash('Admin@12345')
+  const passwordHash = await argon2.hash('Admin@123')
 
   const admin = await prisma.user.upsert({
     where: { tenantId_email: { tenantId: tenant.id, email: adminEmail } },
-    update: { name: 'Demo Admin', passwordHash },
+    update: {
+      name: 'Demo Admin',
+      passwordHash,
+      status: 'ACTIVE',
+      canLogin: true,
+      deletedAt: null,
+    },
     create: {
       tenantId: tenant.id,
       email: adminEmail,
       name: 'Demo Admin',
       passwordHash,
+      status: 'ACTIVE',
+      canLogin: true,
     },
   })
 
@@ -113,6 +125,8 @@ async function main() {
     update: { name: 'Demo Firm Entity' },
     create: { tenantId: tenant.id, code: 'MAIN', name: 'Demo Firm Entity' },
   })
+
+  console.log(`Database seeded successfully (admin user: ${adminEmail})`)
 }
 
 main()
